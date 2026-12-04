@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reelmark — Captivate Crowds with Snackable Reels</title>
+    <meta
+      name="description"
+      content="Captivate Crowds with Snackable Reels — short-form video creator marketplace landing hero."
+    />
+    <meta property="og:title" content="Reelmark — Captivate Crowds with Snackable Reels" />
+    <meta
+      property="og:description"
+      content="Grow your brand with short, snappy product clips by our handpicked video makers."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f8ef;
+        --forest: #08482d;
+        --forest-hover: #0b5a38;
+        --mint: #dae7c7;
+        --ink: #101410;
+        --muted: #5e5e61;
+        --u: min(calc(100vw / 1440), calc(100vh / 1080));
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+
+      button,
+      a {
+        font-family: inherit;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      .reel-card:focus-visible {
+        outline: 2px solid var(--forest);
+        outline-offset: 3px;
+      }
+
+      /* 1440x1080 Contained Frame */
+      .frame {
+        position: relative;
+        width: calc(1440 * var(--u));
+        height: calc(1080 * var(--u));
+        background: var(--bg);
+        overflow: hidden;
+        user-select: none;
+      }
+
+      /* Top Bar */
+      .brand-link {
+        position: absolute;
+        left: calc(37 * var(--u));
+        top: calc(36 * var(--u));
+        display: inline-flex;
+        align-items: center;
+        gap: calc(9 * var(--u));
+        text-decoration: none;
+        color: var(--ink);
+        height: calc(27 * var(--u));
+        z-index: 20;
+        white-space: nowrap;
+      }
+
+      .brand-leaf {
+        width: calc(26 * var(--u));
+        height: calc(26 * var(--u));
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .brand-name {
+        font-family: "Inter Tight", "Inter", sans-serif;
+        font-weight: 700;
+        font-size: calc(23 * var(--u));
+        letter-spacing: -0.03em;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .top-nav {
+        position: absolute;
+        left: calc(505 * var(--u));
+        top: calc(29 * var(--u));
+        height: calc(40 * var(--u));
+        display: flex;
+        align-items: center;
+        gap: calc(31 * var(--u));
+        z-index: 20;
+      }
+
+      .nav-link {
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        font-size: calc(16.4 * var(--u));
+        line-height: 1;
+        color: #1f241f;
+        text-decoration: none;
+        white-space: nowrap;
+        position: relative;
+        padding: calc(4 * var(--u)) 0;
+        transition: color 160ms ease;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: max(1.5px, calc(1.5 * var(--u)));
+        background: var(--forest);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .nav-link:hover {
+        color: var(--forest);
+      }
+
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
+
+      .btn-login,
+      .btn-signup {
+        position: absolute;
+        top: calc(29 * var(--u));
+        height: calc(40 * var(--u));
+        border-radius: 9999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        font-size: calc(15.2 * var(--u));
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        z-index: 20;
+        transition:
+          background-color 160ms ease,
+          transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 160ms ease;
+      }
+
+      .btn-login {
+        left: calc(1211 * var(--u));
+        width: calc(92 * var(--u));
+        background: #ffffff;
+        color: var(--ink);
+        border: max(1px, calc(1 * var(--u))) solid rgba(8, 72, 45, 0.1);
+      }
+
+      .btn-login:hover {
+        background: #f0f4ea;
+        border-color: rgba(8, 72, 45, 0.22);
+      }
+
+      .btn-signup {
+        left: calc(1304 * var(--u));
+        width: calc(97 * var(--u));
+        background: var(--forest);
+        color: #ffffff;
+        border: none;
+      }
+
+      .btn-signup:hover {
+        background: var(--forest-hover);
+      }
+
+      .btn-login:active,
+      .btn-signup:active {
+        transform: scale(0.97);
+      }
+
+      /* Mint Trust Badge */
+      .trust-badge {
+        position: absolute;
+        left: calc(575 * var(--u));
+        top: calc(115 * var(--u));
+        width: calc(292 * var(--u));
+        height: calc(37 * var(--u));
+        border-radius: 9999px;
+        background: var(--mint);
+        color: var(--forest);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        font-size: calc(16.6 * var(--u));
+        letter-spacing: -0.015em;
+        line-height: 1;
+        white-space: nowrap;
+        z-index: 15;
+      }
+
+      /* Headline */
+      .hero-headline {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(176 * var(--u));
+        margin: 0;
+        text-align: center;
+        font-family: "Inter Tight", sans-serif;
+        font-weight: 700;
+        font-size: calc(88 * var(--u));
+        line-height: calc(92 * var(--u));
+        color: var(--ink);
+        z-index: 15;
+        pointer-events: none;
+      }
+
+      .hl-line {
+        display: block;
+        will-change: transform, opacity, filter;
+      }
+
+      .hl-line-1 {
+        letter-spacing: -0.035em;
+      }
+
+      .hl-line-2 {
+        letter-spacing: -0.022em;
+      }
+
+      /* Subline */
+      .hero-subline {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(394 * var(--u));
+        margin: 0;
+        text-align: center;
+        font-family: "Inter", sans-serif;
+        font-weight: 400;
+        font-size: calc(20.8 * var(--u));
+        line-height: calc(32 * var(--u));
+        letter-spacing: -0.01em;
+        color: var(--muted);
+        z-index: 15;
+        pointer-events: none;
+      }
+
+      .mobile-topbar-row {
+        display: contents;
+      }
+
+      /* Curved Video Carousel */
+      .carousel-stage {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(465 * var(--u));
+        height: calc(415 * var(--u));
+        z-index: 10;
+        overflow: hidden;
+        cursor: grab;
+        touch-action: pan-y;
+      }
+
+      .carousel-stage.is-dragging {
+        cursor: grabbing;
+      }
+
+      .carousel-track {
+        position: absolute;
+        inset: 0;
+        will-change: transform, opacity;
+      }
+
+      .reel-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: hidden;
+        background: #b9cfad;
+        will-change: transform, clip-path;
+        transform-origin: 0 0;
+        border: none;
+        padding: 0;
+        appearance: none;
+        -webkit-appearance: none;
+        text-align: left;
+      }
+
+      .reel-poster,
+      .reel-video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        max-width: none;
+        pointer-events: none;
+        display: block;
+        object-fit: fill;
+        transform-origin: 0 0;
+      }
+
+      .reel-poster {
+        z-index: 1;
+      }
+
+      .reel-video {
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 340ms ease;
+      }
+
+      .reel-video.is-ready {
+        opacity: 1;
+      }
+
+      .reel-play {
+        position: absolute;
+        z-index: 3;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.34);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        transition: background-color 160ms ease, transform 160ms ease;
+      }
+
+      .reel-card:hover .reel-play {
+        background: rgba(255, 255, 255, 0.5);
+        transform: scale(1.06);
+      }
+
+      .reel-play svg {
+        width: 44%;
+        height: 44%;
+        display: block;
+        transform: translateX(6%);
+      }
+
+      /* Primary CTA inside dashed green ring */
+      .cta-ring-wrap {
+        position: absolute;
+        left: calc(626 * var(--u));
+        top: calc(901 * var(--u));
+        width: calc(190 * var(--u));
+        height: calc(74 * var(--u));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 20;
+      }
+
+      .cta-dashed-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      .btn-cta {
+        position: relative;
+        width: calc(172 * var(--u));
+        height: calc(58 * var(--u));
+        border-radius: 9999px;
+        border: none;
+        background: var(--forest);
+        color: #ffffff;
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        font-size: calc(17.5 * var(--u));
+        letter-spacing: -0.015em;
+        line-height: 1;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          background-color 160ms ease,
+          transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .btn-cta:hover {
+        background: var(--forest-hover);
+        transform: scale(1.025);
+      }
+
+      .btn-cta:active {
+        transform: scale(0.975);
+      }
+
+      /* Hand-drawn Notes & Doodle Overlay */
+      .doodles-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 16;
+        overflow: visible;
+      }
+
+      .doodle-path {
+        fill: none;
+        stroke: var(--forest);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .hand-note {
+        position: absolute;
+        font-family: "Caveat", cursive;
+        font-weight: 600;
+        color: var(--forest);
+        pointer-events: none;
+        z-index: 16;
+        user-select: none;
+        white-space: nowrap;
+      }
+
+      .note-beseen {
+        left: calc(1212 * var(--u));
+        top: calc(310 * var(--u));
+        font-size: calc(31 * var(--u));
+        line-height: calc(30 * var(--u));
+        text-align: center;
+        transform: rotate(16deg);
+        transform-origin: left top;
+      }
+
+      .note-zerocost {
+        left: calc(521 * var(--u));
+        top: calc(937 * var(--u));
+        font-size: calc(29 * var(--u));
+        line-height: 1;
+        transform: rotate(24deg);
+        transform-origin: left top;
+      }
+
+      /* Mobile-only helper elements hidden on desktop */
+      .mobile-zero-wrap {
+        display: none;
+      }
+
+      /* Lightweight Studio Sheet / Reel Lightbox Modal */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(16, 20, 16, 0.44);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 200ms ease;
+      }
+
+      .modal-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-card {
+        width: min(440px, 100%);
+        background: var(--bg);
+        border: 1px solid rgba(8, 72, 45, 0.14);
+        border-radius: 22px;
+        padding: 26px;
+        color: var(--ink);
+        transform: translateY(12px) scale(0.97);
+        transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .modal-backdrop.is-open .modal-card {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-family: "Inter Tight", sans-serif;
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      .modal-close {
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        border: 1px solid rgba(8, 72, 45, 0.14);
+        background: #ffffff;
+        color: var(--ink);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        line-height: 1;
+        flex-shrink: 0;
+        transition: background-color 150ms ease;
+      }
+
+      .modal-close:hover {
+        background: var(--mint);
+      }
+
+      .modal-copy {
+        margin: 0 0 18px;
+        font-size: 15px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .modal-form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .modal-label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .modal-input {
+        width: 100%;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid rgba(8, 72, 45, 0.18);
+        background: #ffffff;
+        padding: 0 14px;
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        color: var(--ink);
+      }
+
+      .modal-input:focus {
+        outline: 2px solid var(--forest);
+        outline-offset: 1px;
+      }
+
+      .modal-submit {
+        margin-top: 4px;
+        height: 46px;
+        border-radius: 9999px;
+        border: none;
+        background: var(--forest);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 160ms ease;
+      }
+
+      .modal-submit:hover {
+        background: var(--forest-hover);
+      }
+
+      .modal-feedback {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--mint);
+        color: var(--forest);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.45;
+      }
+
+      .reel-preview-frame {
+        position: relative;
+        width: 240px;
+        height: 338px;
+        margin: 4px auto 16px;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #b9cfad;
+      }
+
+      .reel-preview-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13.5px;
+        color: var(--muted);
+        padding-top: 4px;
+      }
+
+      .reel-preview-meta strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Phones (<= 820px) */
+      @media (max-width: 820px) {
+        html,
+        body {
+          height: auto;
+          min-height: 100%;
+          overflow-x: hidden;
+          overflow-y: auto;
+        }
+
+        body {
+          display: block;
+        }
+
+        .frame {
+          width: 100%;
+          height: auto;
+          min-height: 100svh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 18px 0 36px;
+          overflow: visible;
+        }
+
+        .top-nav,
+        .btn-login,
+        .doodles-svg,
+        .note-beseen,
+        .note-zerocost {
+          display: none;
+        }
+
+        .mobile-topbar-row {
+          width: 100%;
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 28px;
+        }
+
+        .brand-link {
+          position: static;
+          height: auto;
+          gap: 8px;
+        }
+
+        .brand-leaf {
+          width: 24px;
+          height: 24px;
+        }
+
+        .brand-name {
+          font-size: 21px;
+        }
+
+        .btn-signup {
+          position: static;
+          width: auto;
+          height: 40px;
+          padding: 0 20px;
+          font-size: 14.5px;
+        }
+
+        .trust-badge {
+          position: static;
+          width: auto;
+          height: 34px;
+          padding: 0 18px;
+          font-size: 14px;
+          margin-bottom: 18px;
+        }
+
+        .hero-headline {
+          position: static;
+          padding: 0 20px;
+          font-size: clamp(38px, 10.2vw, 56px);
+          line-height: 1.05;
+          margin-bottom: 16px;
+        }
+
+        .hero-subline {
+          position: static;
+          padding: 0 22px;
+          max-width: 440px;
+          font-size: 15.5px;
+          line-height: 1.55;
+          margin-bottom: 20px;
+        }
+
+        .hero-subline br {
+          display: none;
+        }
+
+        .carousel-stage {
+          position: relative;
+          inset: auto;
+          width: 100%;
+          height: 250px;
+          margin: 4px 0 26px;
+          flex-shrink: 0;
+        }
+
+        .cta-ring-wrap {
+          position: static;
+          width: 190px;
+          height: 74px;
+          margin-bottom: 6px;
+        }
+
+        .btn-cta {
+          width: 172px;
+          height: 58px;
+          font-size: 17px;
+        }
+
+        .mobile-zero-wrap {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          margin-top: 4px;
+        }
+
+        .mobile-zero-text {
+          font-family: "Caveat", cursive;
+          font-weight: 600;
+          font-size: 26px;
+          line-height: 1;
+          color: var(--forest);
+          transform: rotate(-6deg);
+          display: inline-block;
+        }
+
+        .mobile-zero-arrow {
+          width: 34px;
+          height: 28px;
+          overflow: visible;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="frame" id="heroFrame">
+      <!-- Top Bar (Desktop absolute positions; Mobile flex row via CSS) -->
+      <header class="mobile-topbar-row" id="topBar">
+        <a href="#top" class="brand-link" id="brandLink" aria-label="Reelmark home">
+          <svg class="brand-leaf" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path
+              d="M23.8 4.2C16.2 3.8 9.2 6.6 5.9 12.1C3.7 15.8 3.9 20.1 6.4 23.1C9.5 25.1 14.3 25 18.1 22.1C22.4 18.8 24.4 12.3 23.8 4.2Z"
+              fill="#08482D"
+            />
+            <path
+              d="M6.4 23.2C9.7 18.9 13.7 14.9 19.1 10.6"
+              stroke="#F5F8EF"
+              stroke-width="2.1"
+              stroke-linecap="round"
+            />
+            <path
+              d="M12.2 17.1C12.3 14.3 13.1 12.1 14.5 10.5"
+              stroke="#F5F8EF"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-name">Reelmark</span>
+        </a>
+
+        <nav class="top-nav" id="topNav" aria-label="Primary">
+          <a href="#brands" class="nav-link" data-modal="brands">Brands</a>
+          <a href="#creators" class="nav-link" data-modal="creators">Creators</a>
+          <a href="#pricing" class="nav-link" data-modal="pricing">Pricing</a>
+          <a href="#use-cases" class="nav-link" data-modal="use-cases">Use Cases</a>
+          <a href="#contact" class="nav-link" data-modal="contact">Contact</a>
+        </nav>
+
+        <button type="button" class="btn-login" id="btnLogin" data-modal="login">Log in</button>
+        <button type="button" class="btn-signup" id="btnSignup" data-modal="signup">Sign up</button>
+      </header>
+
+      <!-- Mint Badge -->
+      <div class="trust-badge" id="trustBadge">Trusted by 120,000+ indie makers</div>
+
+      <!-- Headline -->
+      <h1 class="hero-headline" id="heroHeadline">
+        <span class="hl-line hl-line-1" id="hlLine1">Captivate Crowds</span>
+        <span class="hl-line hl-line-2" id="hlLine2">with Snackable Reels</span>
+      </h1>
+
+      <!-- Subline -->
+      <p class="hero-subline" id="heroSubline">
+        Grow your brand with short, snappy product clips by<br />
+        our handpicked video makers. Our crew is ready to<br />
+        lift your next launch higher.
+      </p>
+
+      <!-- Curved Video Carousel -->
+      <section
+        class="carousel-stage"
+        id="carouselStage"
+        aria-label="Featured creator product reels — drag horizontally to explore"
+      >
+        <div class="carousel-track" id="carouselTrack"></div>
+      </section>
+
+      <!-- Hand-drawn Notes (Desktop) -->
+      <div class="hand-note note-beseen" id="noteBeSeen" aria-hidden="true">
+        Be seen<br />with clips
+      </div>
+      <div class="hand-note note-zerocost" id="noteZeroCost" aria-hidden="true">Zero cost</div>
+
+      <!-- Hand-drawn SVG Doodles & Arrows in exact 1440x1080 frame space -->
+      <svg
+        class="doodles-svg"
+        id="doodlesSvg"
+        viewBox="0 0 1440 1080"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <!-- "//" doodle at (263, 377) -->
+        <path
+          class="doodle-path"
+          data-doodle="slash"
+          d="M 278 377 C 273 391, 268 404, 263 417"
+          stroke-width="3.2"
+        />
+        <path
+          class="doodle-path"
+          data-doodle="slash"
+          d="M 294 380 C 289 394, 284 407, 279 419"
+          stroke-width="3.2"
+        />
+
+        <!-- "Be seen / with clips" long curving arrow starting BELOW the note and curling down to the cards -->
+        <path
+          class="doodle-path"
+          data-doodle="beseen"
+          d="M 1246 404 C 1260 442, 1244 480, 1196 512"
+          stroke-width="2.6"
+        />
+        <path
+          class="doodle-path"
+          data-doodle="beseen-head"
+          d="M 1207 493 C 1202 501, 1198 507, 1194 513 C 1203 511, 1212 510, 1221 511"
+          stroke-width="2.6"
+        />
+
+        <!-- "Zero cost" small arrow pointing to the "Make a Reel" button -->
+        <path
+          class="doodle-path"
+          data-doodle="zero"
+          d="M 575 944 C 588 929, 603 928, 618 936"
+          stroke-width="2.5"
+        />
+        <path
+          class="doodle-path"
+          data-doodle="zero-head"
+          d="M 608 927 C 612 931, 615 934, 619 937 C 613 939, 609 941, 604 943"
+          stroke-width="2.5"
+        />
+      </svg>
+
+      <!-- Forest-green CTA Pill inside Dashed Green Ring -->
+      <div class="cta-ring-wrap" id="ctaRingWrap">
+        <svg class="cta-dashed-svg" viewBox="0 0 190 74" aria-hidden="true">
+          <rect
+            x="1.5"
+            y="1.5"
+            width="187"
+            height="71"
+            rx="35.5"
+            ry="35.5"
+            fill="none"
+            stroke="#08482D"
+            stroke-opacity="0.55"
+            stroke-width="1.8"
+            stroke-dasharray="6 6"
+            stroke-linecap="round"
+          />
+        </svg>
+        <button type="button" class="btn-cta" id="btnMakeReel" data-modal="make-reel">
+          Make a Reel
+        </button>
+      </div>
+
+      <!-- Mobile "Zero cost" note below button -->
+      <div class="mobile-zero-wrap" id="mobileZeroWrap" aria-hidden="true">
+        <span class="mobile-zero-text">Zero cost</span>
+        <svg class="mobile-zero-arrow" viewBox="0 0 36 28" fill="none">
+          <path
+            d="M 4 19 C 16 18, 24 12, 27 3"
+            stroke="#08482D"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 20 7 L 27 2.5 L 31 9.5"
+            stroke="#08482D"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </main>
+
+    <!-- Studio Modal / Reel Lightbox -->
+    <div
+      class="modal-backdrop"
+      id="studioModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title" id="modalTitle">Start a Reel</h2>
+          <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">
+            &times;
+          </button>
+        </div>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const POSTER_URL =
+          "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7ebb74a-8c8a-4f7e-8f80-55e2d74ecd05.webp";
+        const VIDEO_URL =
+          "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/04fd3d5f-99d7-476e-98a4-46c08518ffb3.mp4";
+
+        const REELS = [
+          { title: "Cloudstride Runner", creator: "@nina.shoots", category: "Footwear" },
+          { title: "Botanical Dew Splash", creator: "@studio.maren", category: "Skincare" },
+          { title: "Matcha & Oat Pour", creator: "@tomas.tabletop", category: "Beverage" },
+          { title: "Studio Acoustic Over-Ear", creator: "@kyle.frames", category: "Audio" },
+          { title: "Greenhouse Shelf Tour", creator: "@flora.edits", category: "Home & Plants" },
+          { title: "Morning Florist Wrap", creator: "@claire.cut", category: "Lifestyle" },
+          { title: "Wheel-Thrown Stoneware", creator: "@jun.ceramics", category: "Craft" },
+          { title: "Clarifying Serum Drop", creator: "@hana.motion", category: "Beauty" },
+          { title: "Top-Down Latte Swirl", creator: "@roast.reels", category: "Cafe" },
+          { title: "Desk Stand Headphones", creator: "@devon.clip", category: "Tech" },
+        ];
+
+        const TILE_COLS = 5;
+        const TILE_ROWS = 2;
+        const TILE_ASPECT = 384 / 540; // 0.711111...
+        const CARD_COUNT = REELS.length; // 10
+        const PITCH = 196;
+        const TRACK_LEN = CARD_COUNT * PITCH; // 1960
+        const FRAME_CENTER = 720;
+        const EDGE_NORM = 706;
+        const BASE_WIDTH = 170;
+        const WIDTH_GROW = 48;
+        const BASE_HEIGHT = 280;
+        const HEIGHT_GROW = 92;
+        const BASE_CY = 687;
+        const CY_LIFT = 12;
+        const CORNER_RADIUS = 15;
+
+        const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const prefersReducedMotion = reducedMotionQuery.matches;
+        const AUTO_SPEED = prefersReducedMotion ? 0 : 50; // frame units per second (right -> left)
+
+        const frameEl = document.getElementById("heroFrame");
+        const stageEl = document.getElementById("carouselStage");
+        const trackEl = document.getElementById("carouselTrack");
+
+        // Build all 10 cards sharing ONE 5x2 grid poster & video source
+        const cards = REELS.map((reel, index) => {
+          const col = index % TILE_COLS;
+          const row = Math.floor(index / TILE_COLS);
+
+          const cardEl = document.createElement("button");
+          cardEl.type = "button";
+          cardEl.className = "reel-card";
+          cardEl.setAttribute("aria-label", `Preview ${reel.title} reel by ${reel.creator}`);
+          cardEl.dataset.index = String(index);
+
+          const posterEl = document.createElement("img");
+          posterEl.className = "reel-poster";
+          posterEl.src = POSTER_URL;
+          posterEl.alt = reel.title;
+          posterEl.decoding = "async";
+          posterEl.draggable = false;
+          posterEl.referrerPolicy = "no-referrer";
+          cardEl.appendChild(posterEl);
+
+          let videoEl = null;
+          if (!prefersReducedMotion) {
+            videoEl = document.createElement("video");
+            videoEl.className = "reel-video";
+            videoEl.src = VIDEO_URL;
+            videoEl.muted = true;
+            videoEl.defaultMuted = true;
+            videoEl.loop = true;
+            videoEl.playsInline = true;
+            videoEl.setAttribute("muted", "");
+            videoEl.setAttribute("playsinline", "");
+            videoEl.setAttribute("webkit-playsinline", "");
+            videoEl.preload = "auto";
+            videoEl.disablePictureInPicture = true;
+            videoEl.setAttribute("aria-hidden", "true");
+            cardEl.appendChild(videoEl);
+          }
+
+          const playEl = document.createElement("span");
+          playEl.className = "reel-play";
+          playEl.setAttribute("aria-hidden", "true");
+          playEl.innerHTML =
+            '<svg viewBox="0 0 16 16" fill="none"><path d="M4.2 2.9L13.1 8L4.2 13.1V2.9Z" fill="#FFFFFF"/></svg>';
+          cardEl.appendChild(playEl);
+
+          trackEl.appendChild(cardEl);
+
+          return {
+            index,
+            col,
+            row,
+            reel,
+            el: cardEl,
+            posterEl,
+            videoEl,
+            playEl,
+            ready: false,
+          };
+        });
+
+        // Synchronize all ten videos to a single shared timestamp & fade in when first frame is ready
+        if (!prefersReducedMotion) {
+          let masterVideo = null;
+
+          const startVideo = (card) => {
+            const v = card.videoEl;
+            if (!v) return;
+            const onReady = () => {
+              if (card.ready) return;
+              card.ready = true;
+              if (!masterVideo) {
+                masterVideo = v;
+              } else if (
+                Number.isFinite(masterVideo.currentTime) &&
+                Math.abs(v.currentTime - masterVideo.currentTime) > 0.08
+              ) {
+                try {
+                  v.currentTime = masterVideo.currentTime;
+                } catch (_) {
+                  // Ignore seek errors before full buffer
+                }
+              }
+              v.classList.add("is-ready");
+            };
+
+            v.addEventListener("loadeddata", onReady, { once: true });
+            v.addEventListener("playing", onReady, { once: true });
+            if (v.readyState >= 2) {
+              onReady();
+            }
+            const p = v.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => {});
+            }
+          };
+
+          cards.forEach(startVideo);
+
+          // Gentle periodic drift correction keeps all 10 tiles locked to the same timestamp
+          setInterval(() => {
+            if (!masterVideo || masterVideo.paused || !Number.isFinite(masterVideo.currentTime)) {
+              return;
+            }
+            const refTime = masterVideo.currentTime;
+            for (let i = 0; i < cards.length; i++) {
+              const v = cards[i].videoEl;
+              if (!v || v === masterVideo || v.readyState < 2) continue;
+              if (v.paused) {
+                const p = v.play();
+                if (p && typeof p.catch === "function") p.catch(() => {});
+              }
+              const drift = Math.abs(v.currentTime - refTime);
+              if (drift > 0.14 && drift < (v.duration || 5) - 0.2) {
+                try {
+                  v.currentTime = refTime;
+                } catch (_) {}
+              }
+            }
+          }, 1200);
+        }
+
+        // Exact rounded-corner convex quad SVG path in CSS px
+        function buildRoundedQuadPath(pts, radius) {
+          const n = 4;
+          const starts = new Array(n);
+          const ends = new Array(n);
+
+          for (let i = 0; i < n; i++) {
+            const prev = pts[(i + n - 1) % n];
+            const curr = pts[i];
+            const next = pts[(i + 1) % n];
+
+            const dx1 = prev.x - curr.x;
+            const dy1 = prev.y - curr.y;
+            const len1 = Math.hypot(dx1, dy1) || 1;
+            const ux1 = dx1 / len1;
+            const uy1 = dy1 / len1;
+
+            const dx2 = next.x - curr.x;
+            const dy2 = next.y - curr.y;
+            const len2 = Math.hypot(dx2, dy2) || 1;
+            const ux2 = dx2 / len2;
+            const uy2 = dy2 / len2;
+
+            const dot = Math.max(-1, Math.min(1, ux1 * ux2 + uy1 * uy2));
+            const halfAngle = Math.acos(dot) * 0.5;
+            const tanHalf = Math.tan(halfAngle) || 1;
+            const dist = Math.min(radius / tanHalf, len1 * 0.45, len2 * 0.45);
+
+            starts[i] = { x: curr.x + ux1 * dist, y: curr.y + uy1 * dist };
+            ends[i] = { x: curr.x + ux2 * dist, y: curr.y + uy2 * dist };
+          }
+
+          const f = (v) => v.toFixed(2);
+          const rStr = f(radius);
+          let d = `M ${f(ends[3].x)} ${f(ends[3].y)}`;
+          for (let i = 0; i < n; i++) {
+            d += ` L ${f(starts[i].x)} ${f(starts[i].y)} A ${rStr} ${rStr} 0 0 1 ${f(ends[i].x)} ${f(ends[i].y)}`;
+          }
+          return `path("${d} Z")`;
+        }
+
+        const STAGE_TOP_DESKTOP = 465;
+
+        // Measure current unit scale (desktop 1440x1080 vs mobile <=820px 640-unit band)
+        let layoutMetrics = {
+          isMobile: false,
+          u: 1,
+          stageW: 1440,
+          stageH: 415,
+          centerXpx: 720,
+          centerYpx: (BASE_CY - STAGE_TOP_DESKTOP),
+        };
+
+        function updateLayoutMetrics() {
+          const isMobile = window.innerWidth <= 820;
+          if (isMobile) {
+            const stageW = stageEl.clientWidth || window.innerWidth;
+            const stageH = stageEl.clientHeight || 250;
+            // 640-unit scale on phones, capped cleanly so outer cards stay inside the 250px band
+            const u = Math.min(stageW / 640, stageH / 338);
+            layoutMetrics = {
+              isMobile: true,
+              u,
+              stageW,
+              stageH,
+              centerXpx: stageW * 0.5,
+              centerYpx: stageH * 0.5,
+            };
+          } else {
+            const frameW = frameEl.clientWidth || Math.min(window.innerWidth, (window.innerHeight * 1440) / 1080);
+            const u = frameW / 1440;
+            layoutMetrics = {
+              isMobile: false,
+              u,
+              stageW: frameW,
+              stageH: u * 415,
+              centerXpx: FRAME_CENTER * u,
+              centerYpx: (BASE_CY - STAGE_TOP_DESKTOP) * u,
+            };
+          }
+        }
+
+        updateLayoutMetrics();
+        window.addEventListener("resize", updateLayoutMetrics, { passive: true });
+        if (typeof ResizeObserver !== "undefined") {
+          const ro = new ResizeObserver(updateLayoutMetrics);
+          ro.observe(frameEl);
+          ro.observe(stageEl);
+        }
+
+        // Long-running Web Animations clock for time-based scroll
+        let clockAnim = null;
+        try {
+          clockAnim = document.documentElement.animate([{}, {}], {
+            duration: 1e9,
+            iterations: Infinity,
+          });
+        } catch (_) {
+          clockAnim = null;
+        }
+
+        function getClockMs() {
+          if (clockAnim && typeof clockAnim.currentTime === "number" && Number.isFinite(clockAnim.currentTime)) {
+            return clockAnim.currentTime;
+          }
+          return performance.now();
+        }
+
+        // Carousel state & drag physics
+        // Start with card 0 centered cleanly so the 7 visible cards match the arched studio hero
+        let scrollPos = 0;
+        let coastVel = 0; // excess velocity above AUTO_SPEED (in u/s)
+        let isDragging = false;
+        let activePointerId = null;
+        let lastPointerX = 0;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let dragDistance = 0;
+        let suppressClickUntil = 0;
+        const velocitySamples = [];
+
+        function pushVelocitySample(dxU, timeMs) {
+          velocitySamples.push({ dxU, timeMs });
+          const cutoff = timeMs - 90;
+          while (velocitySamples.length > 0 && velocitySamples[0].timeMs < cutoff) {
+            velocitySamples.shift();
+          }
+        }
+
+        function computeReleaseVelocity(nowMs) {
+          const cutoff = nowMs - 90;
+          while (velocitySamples.length > 0 && velocitySamples[0].timeMs < cutoff) {
+            velocitySamples.shift();
+          }
+          if (velocitySamples.length === 0) return 0;
+          const totalDxU = velocitySamples.reduce((acc, s) => acc + s.dxU, 0);
+          const spanMs = Math.max(16, nowMs - velocitySamples[0].timeMs);
+          // Moving pointer left (negative dxU) increases scrollPos (positive velocity)
+          const rawVel = (-totalDxU / spanMs) * 1000;
+          return Math.max(-2800, Math.min(2800, rawVel));
+        }
+
+        stageEl.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          isDragging = true;
+          activePointerId = e.pointerId;
+          lastPointerX = e.clientX;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          dragDistance = 0;
+          coastVel = 0;
+          velocitySamples.length = 0;
+          stageEl.classList.add("is-dragging");
+          try {
+            stageEl.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        });
+
+        stageEl.addEventListener("pointermove", (e) => {
+          if (!isDragging || e.pointerId !== activePointerId) return;
+          const dxPx = e.clientX - lastPointerX;
+          lastPointerX = e.clientX;
+          dragDistance = Math.max(
+            dragDistance,
+            Math.hypot(e.clientX - dragStartX, e.clientY - dragStartY)
+          );
+          const u = layoutMetrics.u || 1;
+          const dxU = dxPx / u;
+          scrollPos -= dxU;
+          pushVelocitySample(dxU, getClockMs());
+        });
+
+        function finishDrag(e) {
+          if (!isDragging || (e && e.pointerId !== activePointerId)) return;
+          isDragging = false;
+          stageEl.classList.remove("is-dragging");
+          if (activePointerId !== null) {
+            try {
+              stageEl.releasePointerCapture(activePointerId);
+            } catch (_) {}
+          }
+          activePointerId = null;
+
+          const nowMs = getClockMs();
+          if (dragDistance > 6) {
+            suppressClickUntil = performance.now() + 260;
+            const releaseVel = computeReleaseVelocity(nowMs);
+            coastVel = releaseVel - AUTO_SPEED;
+          } else {
+            // Brief tap/hold with no drag: gently resume auto-scroll
+            coastVel = 0;
+          }
+          velocitySamples.length = 0;
+        }
+
+        stageEl.addEventListener("pointerup", finishDrag);
+        stageEl.addEventListener("pointercancel", finishDrag);
+
+        // Render all 10 curved cylinder cards every frame
+        function renderCarousel() {
+          const { isMobile, u, stageW, centerXpx, centerYpx } = layoutMetrics;
+          const rPx = CORNER_RADIUS * u;
+          const playSize = Math.max(18, 28 * u);
+          const playInset = 12 * u;
+
+          for (let i = 0; i < CARD_COUNT; i++) {
+            const card = cards[i];
+
+            // Even 196u pitch wrapped seamlessly across [-980, +980)
+            const raw = i * PITCH - scrollPos;
+            const t = ((((raw + TRACK_LEN * 0.5) % TRACK_LEN) + TRACK_LEN) % TRACK_LEN) - TRACK_LEN * 0.5;
+
+            // Outward push keeps ~26u gap even at the edges
+            const tNorm = t / EDGE_NORM;
+            const cx = FRAME_CENTER + t * (1 + 0.083 * tNorm * tNorm);
+            const d = Math.abs(cx - FRAME_CENTER) / EDGE_NORM;
+
+            const w = BASE_WIDTH + WIDTH_GROW * d * d;
+            const xL = cx - w * 0.5;
+            const xR = cx + w * 0.5;
+
+            const qL = Math.abs(xL - FRAME_CENTER) / EDGE_NORM;
+            const qR = Math.abs(xR - FRAME_CENTER) / EDGE_NORM;
+
+            const hL = BASE_HEIGHT + HEIGHT_GROW * Math.pow(qL, 2.6);
+            const hR = BASE_HEIGHT + HEIGHT_GROW * Math.pow(qR, 2.6);
+
+            const cy = BASE_CY - CY_LIFT * d * d;
+            const topL = cy - hL * 0.5;
+            const botL = cy + hL * 0.5;
+            const topR = cy - hR * 0.5;
+            const botR = cy + hR * 0.5;
+
+            const topMin = Math.min(topL, topR);
+            const botMax = Math.max(botL, botR);
+            const cardWpx = w * u;
+            const cardHpx = (botMax - topMin) * u;
+
+            const screenXpx = isMobile ? centerXpx + (xL - FRAME_CENTER) * u : xL * u;
+            const screenYpx = isMobile
+              ? centerYpx + (topMin - BASE_CY) * u
+              : (topMin - STAGE_TOP_DESKTOP) * u;
+
+            // Skip expensive clip-path/media updates if far outside the viewport
+            const offscreen = screenXpx + cardWpx < -80 || screenXpx > stageW + 80;
+            if (offscreen) {
+              card.el.style.visibility = "hidden";
+              continue;
+            }
+            card.el.style.visibility = "visible";
+
+            card.el.style.width = `${cardWpx.toFixed(2)}px`;
+            card.el.style.height = `${cardHpx.toFixed(2)}px`;
+            card.el.style.transform = `translate3d(${screenXpx.toFixed(2)}px, ${screenYpx.toFixed(2)}px, 0)`;
+
+            const pts = [
+              { x: 0, y: (topL - topMin) * u },
+              { x: cardWpx, y: (topR - topMin) * u },
+              { x: cardWpx, y: (botR - topMin) * u },
+              { x: 0, y: (botL - topMin) * u },
+            ];
+            card.el.style.clipPath = buildRoundedQuadPath(pts, rPx);
+
+            // Cover-fit tile inside the clipped card: tileH = max(cardH, cardW / 0.7111)
+            const tileH = Math.max(cardHpx, cardWpx / TILE_ASPECT);
+            const tileW = tileH * TILE_ASPECT;
+            const sheetW = TILE_COLS * tileW;
+            const sheetH = TILE_ROWS * tileH;
+            const offsetX = (cardWpx - tileW) * 0.5 - card.col * tileW;
+            const offsetY = (cardHpx - tileH) * 0.5 - card.row * tileH;
+
+            const sheetWStr = `${sheetW.toFixed(2)}px`;
+            const sheetHStr = `${sheetH.toFixed(2)}px`;
+            const sheetTx = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
+
+            card.posterEl.style.width = sheetWStr;
+            card.posterEl.style.height = sheetHStr;
+            card.posterEl.style.transform = sheetTx;
+
+            if (card.videoEl) {
+              card.videoEl.style.width = sheetWStr;
+              card.videoEl.style.height = sheetHStr;
+              card.videoEl.style.transform = sheetTx;
+            }
+
+            // Tuck play badge cleanly inside the card's actual bottom-left vertex
+            const playTop = (botL - topMin) * u - playSize - playInset;
+            card.playEl.style.width = `${playSize.toFixed(2)}px`;
+            card.playEl.style.height = `${playSize.toFixed(2)}px`;
+            card.playEl.style.left = `${playInset.toFixed(2)}px`;
+            card.playEl.style.top = `${playTop.toFixed(2)}px`;
+          }
+        }
+
+        let lastTimeMs = getClockMs();
+        function tick() {
+          const nowMs = getClockMs();
+          const dt = Math.max(0, Math.min((nowMs - lastTimeMs) / 1000, 0.1));
+          lastTimeMs = nowMs;
+
+          if (!isDragging) {
+            if (coastVel !== 0) {
+              // Velocity decays ~95% per second -> factor 0.05^dt
+              coastVel *= Math.pow(0.05, dt);
+              if (Math.abs(coastVel) < 0.2) coastVel = 0;
+            }
+            scrollPos += (AUTO_SPEED + coastVel) * dt;
+          }
+
+          renderCarousel();
+          requestAnimationFrame(tick);
+        }
+
+        renderCarousel();
+        requestAnimationFrame(tick);
+
+        // One-time Web Animations entrance sequence (disabled on prefers-reduced-motion)
+        function runEntranceSequence() {
+          if (prefersReducedMotion) return;
+
+          const easeOut = "cubic-bezier(0.22, 1, 0.36, 1)";
+          const easePop = "cubic-bezier(0.34, 1.45, 0.64, 1)";
+
+          const animateEl = (el, keyframes, options) => {
+            if (!el || typeof el.animate !== "function") return;
+            el.animate(keyframes, { fill: "backwards", ...options });
+          };
+
+          // 1. Nav drops in
+          ["brandLink", "topNav", "btnLogin", "btnSignup"].forEach((id, idx) => {
+            animateEl(
+              document.getElementById(id),
+              [
+                { opacity: 0, transform: "translateY(-16px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              { duration: 500, delay: idx * 35, easing: easeOut }
+            );
+          });
+
+          // 2. Badge pops
+          animateEl(
+            document.getElementById("trustBadge"),
+            [
+              { opacity: 0, transform: "translateY(8px) scale(0.88)" },
+              { opacity: 1, transform: "translateY(0) scale(1)" },
+            ],
+            { duration: 480, delay: 110, easing: easePop }
+          );
+
+          // 3. Each headline line rises out of a blur
+          animateEl(
+            document.getElementById("hlLine1"),
+            [
+              { opacity: 0, transform: "translateY(28px)", filter: "blur(10px)" },
+              { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+            ],
+            { duration: 640, delay: 180, easing: easeOut }
+          );
+          animateEl(
+            document.getElementById("hlLine2"),
+            [
+              { opacity: 0, transform: "translateY(28px)", filter: "blur(10px)" },
+              { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+            ],
+            { duration: 640, delay: 290, easing: easeOut }
+          );
+
+          // 4. Subline rises
+          animateEl(
+            document.getElementById("heroSubline"),
+            [
+              { opacity: 0, transform: "translateY(16px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 560, delay: 420, easing: easeOut }
+          );
+
+          // 5. Card row rises in
+          animateEl(
+            trackEl,
+            [
+              { opacity: 0, transform: "translateY(42px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 740, delay: 490, easing: easeOut }
+          );
+
+          // 6. Button scales in
+          animateEl(
+            document.getElementById("ctaRingWrap"),
+            [
+              { opacity: 0, transform: "scale(0.84)" },
+              { opacity: 1, transform: "scale(1)" },
+            ],
+            { duration: 520, delay: 670, easing: easePop }
+          );
+
+          // 7. Doodle strokes draw themselves in
+          const doodlePaths = document.querySelectorAll("#doodlesSvg .doodle-path");
+          doodlePaths.forEach((path) => {
+            const len = typeof path.getTotalLength === "function" ? path.getTotalLength() : 120;
+            path.style.strokeDasharray = `${len} ${len}`;
+            const kind = path.dataset.doodle;
+            let delay = 780;
+            let duration = 360;
+            if (kind === "slash") {
+              delay = 760;
+              duration = 320;
+            } else if (kind === "beseen") {
+              delay = 860;
+              duration = 520;
+            } else if (kind === "beseen-head") {
+              delay = 1280;
+              duration = 220;
+            } else if (kind === "zero") {
+              delay = 960;
+              duration = 360;
+            } else if (kind === "zero-head") {
+              delay = 1240;
+              duration = 200;
+            }
+
+            path.animate(
+              [
+                { strokeDashoffset: len, opacity: 0 },
+                { strokeDashoffset: len * 0.92, opacity: 1, offset: 0.08 },
+                { strokeDashoffset: 0, opacity: 1 },
+              ],
+              { duration, delay, easing: easeOut, fill: "backwards" }
+            );
+          });
+
+          // 8. Notes fade in
+          animateEl(
+            document.getElementById("noteBeSeen"),
+            [
+              { opacity: 0, transform: "rotate(16deg) translateY(8px)" },
+              { opacity: 1, transform: "rotate(16deg) translateY(0)" },
+            ],
+            { duration: 480, delay: 810, easing: easeOut }
+          );
+          animateEl(
+            document.getElementById("noteZeroCost"),
+            [
+              { opacity: 0, transform: "rotate(24deg) translateY(8px)" },
+              { opacity: 1, transform: "rotate(24deg) translateY(0)" },
+            ],
+            { duration: 480, delay: 900, easing: easeOut }
+          );
+          animateEl(
+            document.getElementById("mobileZeroWrap"),
+            [
+              { opacity: 0, transform: "translateY(8px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 460, delay: 780, easing: easeOut }
+          );
+        }
+
+        runEntranceSequence();
+
+        // Interactive Dialogs for Nav Links, Auth, CTA & Card Reel Previews (zero dead clicks)
+        const modalEl = document.getElementById("studioModal");
+        const modalTitleEl = document.getElementById("modalTitle");
+        const modalBodyEl = document.getElementById("modalBody");
+        const modalCloseEl = document.getElementById("modalClose");
+        let lastTriggerEl = null;
+
+        const MODAL_CONFIG = {
+          "make-reel": {
+            title: "Start a Reel Brief",
+            copy: "Tell us what you are launching and we will match you with three handpicked studio creators at zero upfront cost.",
+            cta: "Match my creators",
+            fields: [
+              { name: "brand", label: "Brand or product name", placeholder: "e.g. Moss & Dew Botanicals", type: "text" },
+              { name: "email", label: "Work email", placeholder: "you@brand.com", type: "email" },
+            ],
+            done: "Brief received. Three matched creator portfolios are on the way to your inbox.",
+          },
+          signup: {
+            title: "Create your Reelmark account",
+            copy: "Join 120,000+ indie makers commissioning short-form product reels.",
+            cta: "Create free account",
+            fields: [
+              { name: "name", label: "Your name", placeholder: "Alex Rivera", type: "text" },
+              { name: "email", label: "Email address", placeholder: "alex@studio.co", type: "email" },
+            ],
+            done: "Welcome to Reelmark. Check your inbox to finish setting up your workspace.",
+          },
+          login: {
+            title: "Log in to Reelmark",
+            copy: "Pick up right where you left off with active briefs and creator cuts.",
+            cta: "Continue",
+            fields: [
+              { name: "email", label: "Email address", placeholder: "you@brand.com", type: "email" },
+              { name: "password", label: "Password", placeholder: "Enter password", type: "password" },
+            ],
+            done: "Sign-in link sent. Check your inbox to jump back into your dashboard.",
+          },
+          brands: {
+            title: "Reelmark for Brands",
+            copy: "Ship studio-lit 9:16 product reels in 72 hours. Every clip includes full paid-social usage rights, raw cutdowns, and direct maker feedback.",
+            cta: "Request brand deck",
+            fields: [{ name: "email", label: "Work email", placeholder: "growth@brand.com", type: "email" }],
+            done: "Brand showcase deck sent to your email.",
+          },
+          creators: {
+            title: "Join the Creator Roster",
+            copy: "We partner with tabletop, lifestyle, and product cinematographers who love crisp lighting and snappy pacing.",
+            cta: "Submit portfolio",
+            fields: [
+              { name: "portfolio", label: "Portfolio or reel URL", placeholder: "https://yourreel.com", type: "url" },
+              { name: "email", label: "Email address", placeholder: "maker@studio.com", type: "email" },
+            ],
+            done: "Portfolio logged. Our producer crew reviews new reels every Tuesday.",
+          },
+          pricing: {
+            title: "Simple Per-Reel Pricing",
+            copy: "Start browsing creators and posting briefs at zero cost. Pay only when you approve a final cut — starting at $149 per 15-second studio reel.",
+            cta: "Lock in starter brief",
+            fields: [{ name: "email", label: "Work email", placeholder: "founder@brand.com", type: "email" }],
+            done: "Starter credit reserved for your email.",
+          },
+          "use-cases": {
+            title: "Launch & Ad Use Cases",
+            copy: "Built for product drops, paid social hooks, unboxing stories, and PDP motion loops across skincare, beverage, footwear, and desk gear.",
+            cta: "See sample kit",
+            fields: [{ name: "email", label: "Email address", placeholder: "team@brand.com", type: "email" }],
+            done: "Sample launch kit sent to your inbox.",
+          },
+          contact: {
+            title: "Talk with our Crew",
+            copy: "Planning a multi-SKU seasonal shoot or custom bundle? Drop your note and a producer will reply within one business day.",
+            cta: "Send message",
+            fields: [
+              { name: "email", label: "Email address", placeholder: "you@brand.com", type: "email" },
+              { name: "note", label: "Project note", placeholder: "Tell us about your launch window", type: "text" },
+            ],
+            done: "Message received. A Reelmark producer will follow up shortly.",
+          },
+        };
+
+        function openFormModal(key, trigger) {
+          const cfg = MODAL_CONFIG[key];
+          if (!cfg) return;
+          lastTriggerEl = trigger || null;
+          modalTitleEl.textContent = cfg.title;
+          modalBodyEl.innerHTML = "";
+
+          const p = document.createElement("p");
+          p.className = "modal-copy";
+          p.textContent = cfg.copy;
+          modalBodyEl.appendChild(p);
+
+          const form = document.createElement("form");
+          form.className = "modal-form";
+
+          cfg.fields.forEach((f) => {
+            const label = document.createElement("label");
+            label.className = "modal-label";
+            label.textContent = f.label;
+            const input = document.createElement("input");
+            input.className = "modal-input";
+            input.type = f.type;
+            input.name = f.name;
+            input.placeholder = f.placeholder;
+            input.required = true;
+            label.appendChild(input);
+            form.appendChild(label);
+          });
+
+          const submit = document.createElement("button");
+          submit.type = "submit";
+          submit.className = "modal-submit";
+          submit.textContent = cfg.cta;
+          form.appendChild(submit);
+
+          form.addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            modalBodyEl.innerHTML = "";
+            const fb = document.createElement("div");
+            fb.className = "modal-feedback";
+            fb.textContent = cfg.done;
+            modalBodyEl.appendChild(fb);
+          });
+
+          modalBodyEl.appendChild(form);
+          showModal();
+        }
+
+        function openReelPreview(cardIndex, trigger) {
+          const card = cards[cardIndex];
+          if (!card) return;
+          lastTriggerEl = trigger || null;
+          modalTitleEl.textContent = card.reel.title;
+          modalBodyEl.innerHTML = "";
+
+          const preview = document.createElement("div");
+          preview.className = "reel-preview-frame";
+
+          const pW = 240;
+          const pH = 338;
+          const tileH = Math.max(pH, pW / TILE_ASPECT);
+          const tileW = tileH * TILE_ASPECT;
+          const sheetW = TILE_COLS * tileW;
+          const sheetH = TILE_ROWS * tileH;
+          const offsetX = (pW - tileW) * 0.5 - card.col * tileW;
+          const offsetY = (pH - tileH) * 0.5 - card.row * tileH;
+
+          const poster = document.createElement("img");
+          poster.className = "reel-poster";
+          poster.src = POSTER_URL;
+          poster.alt = card.reel.title;
+          poster.referrerPolicy = "no-referrer";
+          poster.style.width = `${sheetW.toFixed(2)}px`;
+          poster.style.height = `${sheetH.toFixed(2)}px`;
+          poster.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
+          preview.appendChild(poster);
+
+          if (!prefersReducedMotion) {
+            const vid = document.createElement("video");
+            vid.className = "reel-video";
+            vid.src = VIDEO_URL;
+            vid.muted = true;
+            vid.loop = true;
+            vid.playsInline = true;
+            vid.autoplay = true;
+            vid.style.width = `${sheetW.toFixed(2)}px`;
+            vid.style.height = `${sheetH.toFixed(2)}px`;
+            vid.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
+            vid.addEventListener(
+              "loadeddata",
+              () => {
+                if (card.videoEl && Number.isFinite(card.videoEl.currentTime)) {
+                  try {
+                    vid.currentTime = card.videoEl.currentTime;
+                  } catch (_) {}
+                }
+                vid.classList.add("is-ready");
+              },
+              { once: true }
+            );
+            const pr = vid.play();
+            if (pr && typeof pr.catch === "function") pr.catch(() => {});
+            preview.appendChild(vid);
+          }
+
+          const meta = document.createElement("div");
+          meta.className = "reel-preview-meta";
+          meta.innerHTML = `<span>Shot by <strong>${card.reel.creator}</strong></span><span>${card.reel.category}</span>`;
+
+          const cta = document.createElement("button");
+          cta.type = "button";
+          cta.className = "modal-submit";
+          cta.style.width = "100%";
+          cta.style.marginTop = "16px";
+          cta.textContent = `Book ${card.reel.creator} for a Reel`;
+          cta.addEventListener("click", () => openFormModal("make-reel", trigger));
+
+          modalBodyEl.appendChild(preview);
+          modalBodyEl.appendChild(meta);
+          modalBodyEl.appendChild(cta);
+          showModal();
+        }
+
+        function showModal() {
+          modalEl.classList.add("is-open");
+          modalEl.setAttribute("aria-hidden", "false");
+          modalCloseEl.focus();
+        }
+
+        function closeModal() {
+          modalEl.classList.remove("is-open");
+          modalEl.setAttribute("aria-hidden", "true");
+          modalBodyEl.innerHTML = "";
+          if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+            lastTriggerEl.focus();
+          }
+        }
+
+        modalCloseEl.addEventListener("click", closeModal);
+        modalEl.addEventListener("click", (e) => {
+          if (e.target === modalEl) closeModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && modalEl.classList.contains("is-open")) {
+            closeModal();
+          }
+        });
+
+        document.querySelectorAll("[data-modal]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            openFormModal(el.dataset.modal, el);
+          });
+        });
+
+        cards.forEach((card) => {
+          card.el.addEventListener("click", () => {
+            if (performance.now() < suppressClickUntil) return;
+            openReelPreview(card.index, card.el);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

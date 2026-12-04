@@ -1,0 +1,6 @@
+{
+  "name": "Reelmark",
+  "description": "Captivate Crowds with Snackable Reels — short-form video creator marketplace landing hero.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
